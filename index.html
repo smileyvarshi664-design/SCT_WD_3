@@ -1,353 +1,93 @@
 <!DOCTYPE html>
 <html>
-
 <head>
 
 <title>Emoji Tic Tac Toe</title>
 
 <style>
 
-
 body{
-
-margin:0;
-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-
-font-family:Arial;
-
-
-background:
-linear-gradient(120deg,#667eea,#764ba2,#ff758c);
-
-
-background-size:300% 300%;
-
-animation:bg 8s infinite alternate;
-
-
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    text-align:center;
 }
-
-
-
-@keyframes bg{
-
-0%{
-background-position:left;
-}
-
-100%{
-background-position:right;
-}
-
-}
-
-
-
 
 
 .container{
 
-
-background:rgba(255,255,255,0.2);
-
-
-padding:30px;
-
-
-border-radius:25px;
-
-
-box-shadow:0 0 30px black;
-
-
-backdrop-filter:blur(10px);
-
+    width:360px;
+    margin:40px auto;
+    background:#ffffff30;
+    padding:25px;
+    border-radius:20px;
 
 }
 
 
+input,select,button{
 
-
-
-h1{
-
-
-color:white;
-
-
-font-size:40px;
-
-
-text-align:center;
-
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
 
 }
-
-
-
 
 
 .board{
 
-
-width:330px;
-
-
-height:330px;
-
-
-display:grid;
-
-
-grid-template-columns:repeat(3,110px);
-
-
-gap:5px;
-
-
-position:relative;
-
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    gap:8px;
+    justify-content:center;
+    margin:20px;
 
 }
 
 
+.cell{
 
-
-
-
-.block{
-
-
-height:110px;
-
-
-border-radius:20px;
-
-
-display:flex;
-
-
-justify-content:center;
-
-
-align-items:center;
-
-
-font-size:55px;
-
-
-cursor:pointer;
-
-
-
-background:
-
-
-linear-gradient(
-
-145deg,
-
-#ffd89b,
-
-#19547b
-
-);
-
-
-
-box-shadow:
-
-5px 5px 15px black;
-
-
-
-transition:.3s;
-
+    width:100px;
+    height:100px;
+    background:white;
+    color:black;
+    font-size:45px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:15px;
+    cursor:pointer;
 
 }
 
 
+.cell:hover{
 
-
-.block:hover{
-
-
-transform:scale(1.08);
-
+    background:#ddd;
 
 }
-
-
-
-
-.x{
-
-
-filter:drop-shadow(0 0 15px yellow);
-
-
-}
-
-
-
-
-.o{
-
-
-filter:drop-shadow(0 0 15px cyan);
-
-
-}
-
-
-
-
-
-.win{
-
-
-animation:glow 1s infinite alternate;
-
-
-}
-
-
-
-
-@keyframes glow{
-
-
-from{
-
-box-shadow:0 0 10px white;
-
-}
-
-
-to{
-
-box-shadow:0 0 40px gold;
-
-}
-
-
-}
-
-
-
-
-
-/* Winning line */
-
-
-.line{
-
-
-position:absolute;
-
-
-background:red;
-
-
-height:8px;
-
-
-border-radius:10px;
-
-
-z-index:10;
-
-
-transform-origin:center;
-
-
-animation:draw .5s;
-
-
-}
-
-
-
-@keyframes draw{
-
-
-from{
-
-width:0;
-
-}
-
-
-to{
-
-width:300px;
-
-}
-
-
-}
-
-
-
-
-
-
-#msg{
-
-
-color:white;
-
-
-font-size:25px;
-
-
-margin:20px;
-
-
-text-align:center;
-
-
-}
-
-
-
 
 
 button{
 
-
-padding:12px 35px;
-
-
-border:none;
-
-
-border-radius:30px;
-
-
-font-size:18px;
-
-
-background:#00e676;
-
-
-cursor:pointer;
-
+    cursor:pointer;
+    background:#ffcc00;
 
 }
 
 
+#score{
 
-button:hover{
+    font-size:22px;
+
+}
 
 
-transform:scale(1.1);
+#msg{
 
+    font-size:20px;
 
 }
 
@@ -357,72 +97,105 @@ transform:scale(1.1);
 </head>
 
 
-
 <body>
-
-
 
 
 <div class="container">
 
 
-
-<h1>
-🦁 VS 🐯 Tic Tac Toe
-</h1>
+<h1>🧠 Tic Tac Toe 🎮</h1>
 
 
 
+<input id="name1" placeholder="Player 1">
 
 
-<div class="board" id="board">
+<select id="emoji1">
 
+<option>🦁</option>
+<option>😎</option>
+<option>🔥</option>
 
-
-<div class="block" onclick="play(0)"></div>
-
-<div class="block" onclick="play(1)"></div>
-
-<div class="block" onclick="play(2)"></div>
-
-
-
-<div class="block" onclick="play(3)"></div>
-
-<div class="block" onclick="play(4)"></div>
-
-<div class="block" onclick="play(5)"></div>
+</select>
 
 
 
-<div class="block" onclick="play(6)"></div>
+<br>
 
-<div class="block" onclick="play(7)"></div>
 
-<div class="block" onclick="play(8)"></div>
+<input id="name2" placeholder="Player 2">
 
+
+<select id="emoji2">
+
+<option>🐯</option>
+<option>🤖</option>
+<option>👻</option>
+
+</select>
+
+
+
+<br>
+
+
+<select id="mode">
+
+<option value="computer">
+🧠 Human vs Computer
+</option>
+
+<option value="human">
+👥 Human vs Human
+</option>
+
+</select>
+
+
+
+
+<h2 id="score">
+
+🦁 0 : 0 🐯
+
+</h2>
+
+
+
+
+<div class="board">
+
+
+<div class="cell" onclick="move(0)"></div>
+<div class="cell" onclick="move(1)"></div>
+<div class="cell" onclick="move(2)"></div>
+
+<div class="cell" onclick="move(3)"></div>
+<div class="cell" onclick="move(4)"></div>
+<div class="cell" onclick="move(5)"></div>
+
+<div class="cell" onclick="move(6)"></div>
+<div class="cell" onclick="move(7)"></div>
+<div class="cell" onclick="move(8)"></div>
 
 
 </div>
 
 
 
-
-
-<div id="msg">
-
-🦁 Turn
-
-</div>
+<h3 id="msg">
+🦁 Your Turn
+</h3>
 
 
 
+<button onclick="soundToggle()" id="soundBtn">
+🔊 Sound ON
+</button>
 
 
 <button onclick="reset()">
-
 New Game
-
 </button>
 
 
@@ -433,103 +206,104 @@ New Game
 
 
 
+<audio id="click">
+
+<source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+
+</audio>
+
+
+<audio id="win">
+
+<source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3">
+
+</audio>
+
+
+<audio id="draw">
+
+<source src="https://www.soundjay.com/buttons/sounds/button-10.mp3">
+
+</audio>
+
+
+
+
 
 
 <script>
 
 
-let board=[
-
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-""
-
-];
+let board=["","","","","","","","",""];
 
 
+let p1="🦁";
 
-let player="x";
+let p2="🐯";
 
 
-let gameOver=false;
+let turn=0;
+
+
+let s1=0;
+
+let s2=0;
+
+
+let sound=true;
 
 
 
 
-
-function play(i){
-
-
-
-if(board[i]=="" && !gameOver){
+function move(i){
 
 
 
-board[i]=player;
+if(board[i]!="")
+return;
 
 
 
-let blocks=document
-.getElementsByClassName("block");
+playSound("click");
 
 
 
-blocks[i].innerHTML=
-
-player=="x"?"🦁":"🐯";
+board[i]=turn==0?p1:p2;
 
 
-
-blocks[i].classList.add(player);
+document.getElementsByClassName("cell")[i].innerHTML=
+board[i];
 
 
 
 
-
-let result=checkWinner();
-
+if(check()){
 
 
+if(turn==0)
+s1++;
 
-if(result){
-
-
-
-result.forEach(index=>{
-
-
-blocks[index].classList.add("win");
-
-
-});
+else
+s2++;
 
 
 
-drawLine(result);
+playSound("win");
+
+
+document.getElementById("msg").innerHTML=
+board[i]+" Wins 🎉";
+
+
+update();
 
 
 
-
-msg.innerHTML=
-
-"🏆 "+
-
-(player=="x"?"🦁":"🐯")
-
-+" Wins!";
-
-
-
-gameOver=true;
+setTimeout(reset,1500);
 
 
 return;
+
 
 }
 
@@ -539,284 +313,114 @@ return;
 if(!board.includes("")){
 
 
-msg.innerHTML="🤝 Draw";
+playSound("draw");
+
+
+document.getElementById("msg").innerHTML=
+"Draw 🤝";
+
+
+setTimeout(reset,1500);
 
 
 return;
 
+}
+
+
+
+turn=turn==0?1:0;
+
+
+
+document.getElementById("msg").innerHTML=
+turn==0?p1+" Your Turn":p2+" Your Turn";
+
+
+
+
+if(document.getElementById("mode").value=="computer"
+&& turn==1){
+
+
+setTimeout(computer,500);
+
+
+}
+
+
 
 }
 
 
 
 
-player=
-
-player=="x"?"o":"x";
+function computer(){
 
 
-
-msg.innerHTML=
-
-player=="x"?"🦁 Turn":"🐯 Turn";
+let empty=[];
 
 
+for(let i=0;i<9;i++){
 
-}
+
+if(board[i]=="")
+empty.push(i);
 
 
 }
 
 
+let r=empty[Math.floor(Math.random()*empty.length)];
+
+
+move(r);
+
+
+}
 
 
 
 
 
-
-
-function checkWinner(){
+function check(){
 
 
 
-let patterns=[
-
+let w=[
 
 [0,1,2],
-
 [3,4,5],
-
 [6,7,8],
 
-
 [0,3,6],
-
 [1,4,7],
-
 [2,5,8],
 
-
 [0,4,8],
-
 [2,4,6]
-
-
 
 ];
 
 
 
-
-for(let p of patterns){
-
+for(let x of w){
 
 
-if(
+if(board[x[0]] &&
+board[x[0]]==board[x[1]] &&
+board[x[1]]==board[x[2]])
 
-board[p[0]] &&
-
-board[p[0]]==board[p[1]] &&
-
-board[p[1]]==board[p[2]]
-
-)
-
-
-return p;
-
+return true;
 
 
 }
 
 
-
-return null;
-
-
-}
-
-
-
-
-
-
-
-
-
-function drawLine(win){
-
-
-
-let line=document.createElement("div");
-
-
-line.className="line";
-
-
-
-let board=document.getElementById("board");
-
-
-
-
-
-
-// Horizontal lines
-
-
-if(win[0]==0){
-
-line.style.top="55px";
-
-}
-
-
-else if(win[0]==3){
-
-line.style.top="165px";
-
-}
-
-
-else if(win[0]==6){
-
-line.style.top="275px";
-
-}
-
-
-if(
-
-win[0]==0 ||
-win[0]==3 ||
-win[0]==6
-
-){
-
-
-line.style.width="300px";
-
-line.style.left="15px";
+return false;
 
 
 }
-
-
-
-
-
-// Vertical lines
-
-
-else if(win[0]==0 && win[1]==3){
-
-
-line.style.width="300px";
-
-line.style.left="15px";
-
-line.style.top="165px";
-
-line.style.transform="rotate(90deg)";
-
-
-}
-
-
-else if(win[0]==1 && win[1]==4){
-
-
-line.style.width="300px";
-
-line.style.left="15px";
-
-line.style.top="165px";
-
-line.style.transform="rotate(90deg)";
-
-
-}
-
-
-else if(win[0]==2 && win[1]==5){
-
-
-line.style.width="300px";
-
-line.style.left="15px";
-
-line.style.top="165px";
-
-line.style.transform="rotate(90deg)";
-
-
-}
-
-
-
-
-
-// Diagonal \
-
-
-else if(
-
-win[0]==0 &&
-win[1]==4 &&
-win[2]==8
-
-){
-
-
-line.style.width="420px";
-
-line.style.left="-45px";
-
-line.style.top="165px";
-
-line.style.transform="rotate(45deg)";
-
-
-}
-
-
-
-
-
-// Diagonal /
-
-
-else if(
-
-win[0]==2 &&
-win[1]==4 &&
-win[2]==6
-
-){
-
-
-line.style.width="420px";
-
-line.style.left="-45px";
-
-line.style.top="165px";
-
-line.style.transform="rotate(-45deg)";
-
-
-}
-
-
-
-
-
-board.appendChild(line);
-
-
-}
-
-
-
 
 
 
@@ -825,58 +429,85 @@ board.appendChild(line);
 function reset(){
 
 
-
-board=[
-
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-""
-
-];
+board=["","","","","","","","",""];
 
 
+for(let c of document.getElementsByClassName("cell"))
 
-player="x";
+c.innerHTML="";
 
 
-gameOver=false;
+turn=0;
+
+
+document.getElementById("msg").innerHTML=
+p1+" Your Turn";
+
+
+}
 
 
 
 
-document.querySelectorAll(".block")
-.forEach(b=>{
+function update(){
 
 
-b.innerHTML="";
+document.getElementById("score").innerHTML=
+
+p1+" "+s1+" : "+s2+" "+p2;
 
 
-b.classList.remove("x");
-
-
-b.classList.remove("o");
-
-
-b.classList.remove("win");
-
-
-});
+}
 
 
 
 
-document.querySelector(".line")?.remove();
+
+function playSound(id){
+
+
+if(sound)
+
+document.getElementById(id).play();
+
+
+}
 
 
 
-msg.innerHTML="🦁 Turn";
 
+
+function soundToggle(){
+
+
+sound=!sound;
+
+
+document.getElementById("soundBtn").innerHTML=
+
+sound ? "🔊 Sound ON":"🔇 Sound OFF";
+
+
+}
+
+
+
+
+document.getElementById("emoji1").onchange=function(){
+
+p1=this.value;
+
+update();
+
+}
+
+
+
+document.getElementById("emoji2").onchange=function(){
+
+p2=this.value;
+
+update();
 
 }
 
@@ -885,7 +516,5 @@ msg.innerHTML="🦁 Turn";
 </script>
 
 
-
 </body>
-
 </html>
